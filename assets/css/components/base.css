@@ -37,10 +37,11 @@
         color: var(--color-primary);
     }
 
+    /* --focus-ring is lightened on dark surfaces (focus-ring-light, utilities.css) */
     a:focus-visible,
     button:focus-visible,
     summary:focus-visible {
-        outline: 2px solid var(--color-primary-container);
+        outline: 2px solid var(--focus-ring, var(--color-primary-container));
         outline-offset: 2px;
     }
 

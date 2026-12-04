@@ -2,6 +2,8 @@
  * Button utilities: combine btn with a size and a variant (btn-accent, btn-soft, btn-outline).
  * Two sizes: btn alone is the compact one (44px, header and inline actions), btn-lg the large one
  * (50px, hero, section calls to action and forms).
+ * Hover styles sit in @variant hover (only on devices that can hover): a touch screen keeps :hover on the last tapped
+ * element, which would leave a button highlighted after a tap. Keyboard focus gets the same look through :focus-visible.
  */
 @utility btn {
     display: inline-flex;
@@ -49,15 +51,20 @@
     background-color: var(--color-secondary-container);
     box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
 
-    &:hover,
     &:focus-visible {
         color: var(--color-on-secondary-fixed);
         background-color: var(--color-secondary-fixed-dim);
         box-shadow: 0 4px 6px -1px rgb(15 23 42 / 0.1);
     }
 
+    @variant hover {
+        color: var(--color-on-secondary-fixed);
+        background-color: var(--color-secondary-fixed-dim);
+        box-shadow: 0 4px 6px -1px rgb(15 23 42 / 0.1);
+    }
+
     @media (prefers-reduced-motion: no-preference) {
-        &:hover {
+        @variant hover {
             transform: translateY(-2px);
         }
 
@@ -71,8 +78,12 @@
     color: var(--color-on-surface);
     background-color: var(--color-surface-container);
 
-    &:hover,
     &:focus-visible {
+        color: var(--color-on-surface);
+        background-color: var(--color-surface-container-highest);
+    }
+
+    @variant hover {
         color: var(--color-on-surface);
         background-color: var(--color-surface-container-highest);
     }
@@ -84,8 +95,13 @@
     border-color: var(--color-hairline);
     box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
 
-    &:hover,
     &:focus-visible {
+        color: var(--color-on-surface);
+        background-color: var(--color-surface-container-low);
+        border-color: var(--color-primary-container);
+    }
+
+    @variant hover {
         color: var(--color-on-surface);
         background-color: var(--color-surface-container-low);
         border-color: var(--color-primary-container);
