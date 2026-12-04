@@ -28,7 +28,7 @@
     <div class="container pt-8 pb-12">
         <nav aria-label="Fil d’Ariane" class="mb-8 print:hidden">
             <ol class="flex flex-wrap items-center gap-2 text-body-sm text-on-surface-variant">
-                <li><a class="flex min-h-11 items-center gap-1 text-on-surface-variant lg:min-h-0 transition-colors hover:text-primary" href="{{ "/" | relURL }}">{{ partial "icon" (dict "name" "house") }}Accueil</a></li>
+                <li><a class="flex min-h-11 items-center gap-1 text-on-surface-variant lg:pointer-fine:min-h-0 transition-colors hover:text-primary" href="{{ "/" | relURL }}">{{ partial "icon" (dict "name" "house") }}Accueil</a></li>
                 <li class="text-outline-variant" aria-hidden="true">{{ partial "icon" (dict "name" "chevron-right") }}</li>
                 <li>Informations juridiques</li>
                 <li class="text-outline-variant" aria-hidden="true">{{ partial "icon" (dict "name" "chevron-right") }}</li>
@@ -79,10 +79,10 @@
                     </div>
                     <p class="text-body-sm text-on-surface-variant">Besoin d’adapter un accord de confidentialité (NDA), un contrat cadre ou des conditions d’intervention sur mesure&#8239;?</p>
                     <div class="space-y-2 pt-1">
-                        <a class="flex min-h-11 items-center gap-2.5 rounded-lg bg-surface-card p-2 text-body-sm lg:min-h-0 font-semibold text-primary transition-colors hover:bg-surface" href="mailto:{{ site.Params.contact.email }}">
+                        <a class="flex min-h-11 items-center gap-2.5 rounded-lg bg-surface-card p-2 text-body-sm lg:pointer-fine:min-h-0 font-semibold text-primary transition-colors hover:bg-surface" href="mailto:{{ site.Params.contact.email }}">
                             {{ partial "icon" (dict "name" "at-sign") }}{{ site.Params.contact.email }}
                         </a>
-                        <a class="flex min-h-11 items-center gap-2.5 rounded-lg bg-surface-card p-2 text-body-sm lg:min-h-0 font-semibold text-on-surface transition-colors hover:bg-surface" href="tel:{{ site.Params.contact.phone }}">
+                        <a class="flex min-h-11 items-center gap-2.5 rounded-lg bg-surface-card p-2 text-body-sm lg:pointer-fine:min-h-0 font-semibold text-on-surface transition-colors hover:bg-surface" href="tel:{{ site.Params.contact.phone }}">
                             {{ partial "icon" (dict "name" "phone" "class" "text-primary") }}{{ site.Params.contact.phoneDisplay }}
                         </a>
                     </div>
@@ -96,7 +96,7 @@
                         <span class="font-heading text-headline-sm font-semibold text-on-surface">Sommaire</span>
                         <span class="text-label-sm uppercase text-primary">Index légal</span>
                     </div>
-                    <nav class="relative -mx-2 flex min-h-0 flex-col gap-1.5 px-2 lg:overflow-y-auto" aria-label="Sommaire" data-toc>
+                    <nav class="relative -mx-2 -my-1 flex min-h-0 scroll-py-1 flex-col gap-1.5 px-2 py-1 lg:overflow-y-auto" aria-label="Sommaire" data-toc>
                         {{ if $identity }}
                         <a class="toc-link group flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-body-sm text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-on-surface" href="#informations-legales">
                             <span>Informations légales</span>
@@ -137,8 +137,8 @@
                         </div>
                         <div class="space-y-1 rounded-lg bg-surface-container-low p-4">
                             <dt class="text-label-sm uppercase text-on-surface-variant">Contact</dt>
-                            <dd><a class="inline-flex min-h-6 items-center font-medium text-primary" href="mailto:{{ site.Params.contact.email }}">{{ site.Params.contact.email }}</a></dd>
-                            <dd><a class="inline-flex min-h-6 items-center font-medium text-on-surface" href="tel:{{ site.Params.contact.phone }}">{{ site.Params.contact.phoneDisplay }}</a></dd>
+                            <dd><a class="inline-flex min-h-11 items-center font-medium text-primary lg:pointer-fine:min-h-6" href="mailto:{{ site.Params.contact.email }}">{{ site.Params.contact.email }}</a></dd>
+                            <dd><a class="inline-flex min-h-11 items-center font-medium text-on-surface lg:pointer-fine:min-h-6" href="tel:{{ site.Params.contact.phone }}">{{ site.Params.contact.phoneDisplay }}</a></dd>
                         </div>
                         {{ with partial "identity" (slice "publisher" "address") }}
                         <div class="space-y-1 rounded-lg bg-surface-container-low p-4 md:col-span-2">

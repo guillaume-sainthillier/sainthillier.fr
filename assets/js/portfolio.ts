@@ -62,6 +62,9 @@ export default function initPortfolio(): void {
     }
 
     for (const button of filterButtons) {
+        // The filters scroll sideways on phones, and the browser leaves a partly visible button half hidden when the
+        // keyboard focuses it: bring it in whole
+        button.addEventListener('focus', () => button.scrollIntoView({ block: 'nearest', inline: 'nearest' }))
         button.addEventListener('click', () => {
             state.filter = button.dataset.portfolioFilter ?? 'all'
             // Each filter starts limited again, with its own "Afficher tous les projets" button

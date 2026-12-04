@@ -201,7 +201,7 @@
             text-underline-offset: 3px;
             overflow-wrap: anywhere;
 
-            &:hover {
+            @variant hover {
                 text-decoration-thickness: 2px;
             }
         }
@@ -285,7 +285,7 @@
             text-decoration-thickness: 1px;
             text-underline-offset: 3px;
 
-            &:hover {
+            @variant hover {
                 text-decoration-thickness: 2px;
             }
         }

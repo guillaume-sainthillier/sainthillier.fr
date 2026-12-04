@@ -126,7 +126,7 @@
             <div class="panel flex flex-col p-5 transition-shadow hover:shadow-md sm:p-6">
                 <span class="mb-4 flex size-11 items-center justify-center rounded-xl text-2xl {{ index $tones (.tone | default "primary") }}" aria-hidden="true">{{ partial "icon" (dict "name" .icon) }}</span>
                 <h3 class="mb-2 font-heading text-headline-sm font-bold text-on-surface">{{ .title }}</h3>
-                <p class="mb-4 text-body-sm leading-relaxed text-on-surface-variant [&_a]:font-semibold [&_a]:text-on-surface [&_a]:underline [&_a]:decoration-primary/40 [&_a]:underline-offset-4 [&_a:hover]:decoration-primary">{{ partial "typography" (.text | markdownify) | safeHTML }}</p>
+                <p class="mb-4 text-body-sm leading-relaxed text-on-surface-variant [&_a]:font-semibold [&_a]:text-on-surface [&_a]:underline [&_a]:decoration-primary/40 [&_a]:underline-offset-4 [&_a]:hover:decoration-primary">{{ partial "typography" (.text | markdownify) | safeHTML }}</p>
                 <ul class="mt-auto flex flex-wrap gap-1.5">
                     {{ range .tags }}{{ partial "chip" (dict "tag" .) }}{{ end }}
                 </ul>
@@ -145,7 +145,7 @@
                 <h2 class="section-title mt-1">Quelques projets Symfony</h2>
                 <p class="mt-2 text-body-md text-on-surface-variant">Des applications métier en production, de la gestion immobilière aux échanges bancaires.</p>
             </div>
-            <a class="inline-flex shrink-0 items-center gap-1 text-body-sm font-semibold text-primary hover:underline" href="/#portfolio">Voir tout le portfolio{{ partial "icon" (dict "name" "arrow-right") }}</a>
+            <a class="inline-flex min-h-11 shrink-0 items-center gap-1 text-body-sm font-semibold text-primary hover:underline lg:pointer-fine:min-h-0" href="/#portfolio">Voir tout le portfolio{{ partial "icon" (dict "name" "arrow-right") }}</a>
         </div>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {{ range .Params.projects }}
@@ -161,13 +161,13 @@
                 <h3 class="font-heading text-headline-sm font-bold text-on-surface">{{ $project.name }}</h3>
                 <p class="mb-2 text-label-sm text-primary">{{ $project.tagline }}</p>
                 <p class="mb-4 text-body-sm text-on-surface-variant">{{ partial "typography" $project.description }}</p>
-                <a class="mt-auto inline-flex min-h-11 items-center gap-1 self-start text-body-sm font-semibold text-primary hover:underline lg:min-h-0" href="{{ $link }}" rel="noopener" target="_blank">
+                <a class="mt-auto inline-flex min-h-11 items-center gap-1 self-start text-body-sm font-semibold text-primary hover:underline lg:pointer-fine:min-h-0" href="{{ $link }}" rel="noopener" target="_blank">
                     {{ if $project.case_study }}{{ partial "icon" (dict "name" "file-text") }}<span>Étude de cas<span class="sr-only"> {{ $project.name }}</span> sur silarhi.fr</span>{{ else }}Visiter {{ (urls.Parse $link).Host }}{{ partial "icon" (dict "name" "arrow-right") }}{{ end }}
                 </a>
             </article>
             {{ end }}
             {{ with .Params.open_source }}
-            <article class="flex flex-col rounded-2xl border border-slate-800 bg-terminal-black p-5 text-slate-300 shadow-sm sm:p-6">
+            <article class="focus-ring-light flex flex-col rounded-2xl border border-slate-800 bg-terminal-black p-5 text-slate-300 shadow-sm sm:p-6">
                 <div class="mb-3 flex items-center justify-between gap-2">
                     <span class="rounded bg-slate-800 px-2.5 py-1 font-mono text-label-sm text-emerald-400">Open source</span>
                     <span class="flex text-xl text-slate-500" aria-hidden="true">{{ partial "icon" (dict "name" "code-xml") }}</span>
@@ -181,7 +181,7 @@
                     </li>
                     {{ end }}
                 </ul>
-                <a class="mt-auto inline-flex min-h-11 items-center gap-1 self-start font-mono text-label-sm text-indigo-300 hover:text-white hover:underline lg:min-h-0" href="{{ .url }}" rel="noopener" target="_blank">Voir les dépôts sur GitHub{{ partial "icon" (dict "name" "external-link") }}</a>
+                <a class="mt-auto inline-flex min-h-11 items-center gap-1 self-start font-mono text-label-sm text-indigo-300 hover:text-white hover:underline lg:pointer-fine:min-h-0" href="{{ .url }}" rel="noopener" target="_blank">Voir les dépôts sur GitHub{{ partial "icon" (dict "name" "external-link") }}</a>
             </article>
             {{ end }}
         </div>
@@ -212,7 +212,7 @@
 <!-- Call to action -->
 <section class="pb-14 md:pb-20">
     <div class="container">
-        <div class="relative flex flex-col gap-6 overflow-hidden rounded-2xl bg-terminal-black p-6 text-slate-300 shadow-xl sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10">
+        <div class="focus-ring-light relative flex flex-col gap-6 overflow-hidden rounded-2xl bg-terminal-black p-6 text-slate-300 shadow-xl sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10">
             <div class="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-primary/30 blur-3xl" aria-hidden="true"></div>
             <div class="pointer-events-none absolute -right-16 -bottom-24 size-72 rounded-full bg-secondary-fixed-dim/20 blur-3xl" aria-hidden="true"></div>
             <div class="relative flex max-w-2xl flex-col gap-3">
@@ -224,8 +224,8 @@
                 <h2 class="font-heading text-headline-lg-mobile font-bold text-white md:text-headline-lg">Un projet PHP / Symfony à Toulouse ou à distance&#8239;?</h2>
                 <p class="text-body-md text-slate-400">Parlons de vos besoins, de vos contraintes techniques et de vos délais.</p>
                 <ul class="mt-1 flex flex-wrap gap-2 font-mono text-label-sm">
-                    <li><a class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-800 px-3 text-slate-200 no-underline hover:bg-slate-700 lg:min-h-9" href="tel:{{ $contact.phone }}">{{ partial "icon" (dict "name" "phone" "class" "text-secondary-fixed-dim") }}{{ $contact.phoneDisplay }}</a></li>
-                    <li><a class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-800 px-3 text-slate-200 no-underline hover:bg-slate-700 lg:min-h-9" href="mailto:{{ $contact.email }}">{{ partial "icon" (dict "name" "mail" "class" "text-secondary-fixed-dim") }}{{ $contact.email }}</a></li>
+                    <li><a class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-800 px-3 text-slate-200 no-underline hover:bg-slate-700 lg:pointer-fine:min-h-9" href="tel:{{ $contact.phone }}">{{ partial "icon" (dict "name" "phone" "class" "text-secondary-fixed-dim") }}{{ $contact.phoneDisplay }}</a></li>
+                    <li><a class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-800 px-3 text-slate-200 no-underline hover:bg-slate-700 lg:pointer-fine:min-h-9" href="mailto:{{ $contact.email }}">{{ partial "icon" (dict "name" "mail" "class" "text-secondary-fixed-dim") }}{{ $contact.email }}</a></li>
                 </ul>
             </div>
             {{ with $cta }}

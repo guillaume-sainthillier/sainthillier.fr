@@ -46,7 +46,7 @@
         opacity: 0.5;
         cursor: pointer;
 
-        &:hover {
+        @variant hover {
             opacity: 0.75;
         }
     }
@@ -81,6 +81,11 @@
         color: var(--color-on-surface);
         font-weight: 600;
     }
+}
+
+/* Dark surfaces (bg-terminal-black): the default indigo focus ring is under 3:1 there */
+@utility focus-ring-light {
+    --focus-ring: var(--color-indigo-300);
 }
 
 /* Horizontal scrollers (badges, filters on phones) without a visible scrollbar */

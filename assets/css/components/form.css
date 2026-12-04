@@ -34,7 +34,10 @@
         &:focus {
             outline: 0;
             border-color: var(--color-primary-container);
-            box-shadow: 0 0 0 3px rgb(59 73 223 / 0.15);
+            /* A solid 2px edge (border + 1px ring), then a soft halo: the halo alone is too faint to show focus */
+            box-shadow:
+                0 0 0 1px var(--color-primary-container),
+                0 0 0 4px rgb(59 73 223 / 0.15);
         }
     }
 
@@ -57,7 +60,7 @@
             border-color 0.15s ease-in-out,
             background-color 0.15s ease-in-out;
 
-        &:hover {
+        @variant hover {
             border-color: var(--color-outline);
         }
 
@@ -82,6 +85,8 @@
     @media (max-width: 639px) {
         .choice {
             position: relative;
+            /* 44px touch target */
+            min-height: 2.75rem;
             padding: 0.375rem 0.75rem;
             border-radius: 0.5rem;
             font-size: var(--text-label-sm);
