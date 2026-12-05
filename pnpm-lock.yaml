@@ -223,7 +223,7 @@ importers:
         version: 0.8.1(prettier@3.10.1)
       subset-font:
         specifier: ^2.9.0
-        version: 2.9.0
+        version: 2.10.0
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -1157,8 +1157,8 @@ packages:
     resolution: {integrity: sha512-1tB5mhVo7U+ETBKNf92xT4hrQa3pm0MZ0PQvuDnWgAAGHDsfp4lPSpiS6psrSiet87wyGPh9ft6wmhOMQ0hDiw==}
     engines: {node: '>=14.16'}
 
-  subset-font@2.9.0:
-    resolution: {integrity: sha512-WJulQeFwbewrXIGcLJbSZFWI44fHW8gNRuPzLywfDL8w38IPRbN1JFxwG76aoohw9kcFdvjVIn2QmID1iy119A==}
+  subset-font@2.10.0:
+    resolution: {integrity: sha512-aXgsM9K4JxDzZtCE7YaYsFGDaMwok6mwDi0yyAFelpA5UwX7DAAk/UgDVxIIHBf1mt3aGLf4EWtcetEHMl82Ww==}
 
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
@@ -1856,7 +1856,7 @@ snapshots:
 
   strip-json-comments@5.0.3: {}
 
-  subset-font@2.9.0:
+  subset-font@2.10.0:
     dependencies:
       fontverter: 2.1.0
       harfbuzzjs: 1.6.4
