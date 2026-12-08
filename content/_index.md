@@ -133,7 +133,7 @@ testimonials:
       author: Thomas J.
       date: Septembre 2021
       source: Google
-      url: https://maps.google.com/?cid=9069420138810526012
+      url: https://maps.google.com/maps?cid=9069420138810526012
 # Contact form need types: the message placeholder and help text follow the selected need; "short" is the label shown on
 # phones when "label" is too long for half the width
 contact_needs:
@@ -186,13 +186,11 @@ experiences:
     - period: Sept 2015 - Jan 2018
       client: Groupe Latécoère
       employer: Apside
-      employer_url: https://apside.com
       title: Développeur Full Stack
       description: Tierce Maintenance Applicative (TMA) et évolutions majeures sur les applications métier de l’avionneur (Manufacturing, RH, Finances).
       tags: [Aéronautique, Manufacturing, ERP, OracleDB, PHP]
     - period: Jan 2018 - Déc 2018
       employer: Apside
-      employer_url: https://apside.com
       client: Agoranet
       title: Développeur Full Stack freelance
       description: Réalisation de projets d’applications web et sites vitrines, principalement pour le client Airbus, dont la première version d’Airbus MMS.
@@ -329,7 +327,7 @@ projects:
       status: Reprise de projet
       date: Oct 2022 - En cours
       description: "Les agences suivent mandats, prospection et offres, gèrent plusieurs agences et les accès de chaque employé, et publient leurs biens sur une vitrine en ligne."
-      url: https://estali.com
+      url: https://estali.com/fr/
       case_study: https://silarhi.fr/projets/estali
       image: images/realisations/estali.jpg
       categories: [real-estate]
