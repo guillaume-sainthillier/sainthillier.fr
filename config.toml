@@ -70,11 +70,11 @@ disableKinds = ["taxonomy", "RSS"]
 [params.reviews]
   rating = "5,0"
   count = 8
-  url = "https://maps.google.com/?cid=9069420138810526012"
+  url = "https://maps.google.com/maps?cid=9069420138810526012"
 
 [params.social]
   github = "https://github.com/guillaume-sainthillier"
-  linkedin = "https://www.linkedin.com/in/developpeur-web-toulouse/"
+  linkedin = "https://www.linkedin.com/in/developpeur-web-toulouse"
   gitlab = "https://gitlab.com/guillaume-sainthillier"
 
 # Tailwind CSS through Hugo (layouts/partials/stylesheet.html): Hugo caches the compiled stylesheet, so the
