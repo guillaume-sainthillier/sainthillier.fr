@@ -201,8 +201,8 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       hugo-extended:
-        specifier: ^0.171.2
-        version: 0.171.2
+        specifier: ^0.172.0
+        version: 0.172.2
       husky:
         specifier: 9.1.7
         version: 9.1.7
@@ -910,8 +910,8 @@ packages:
   harfbuzzjs@1.6.4:
     resolution: {integrity: sha512-T/PyfhVt1gGR2Tkf5KJUj1DQFkVBXHw552lS1iLEEDhV1Lukb3eq1pk2ov85kgbT2YUiZtJBTak9w+M7YgzUEQ==}
 
-  hugo-extended@0.171.2:
-    resolution: {integrity: sha512-paTeBA6niLx/nQqJ9UnB0FmvOLLpo6W+day0RnaF04Hs6utuC98sZRl/o3rDd1PVCGtOsrVZUjK+WAaQZtbo7g==}
+  hugo-extended@0.172.2:
+    resolution: {integrity: sha512-eOXKxDVd6BOMgqzm1zvnZESvXnsDIhSaHUNnHbOgEkyy5cM28y+iWcWtayqVBc8MZpWe+FSueATK+7RchnElaQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1648,7 +1648,7 @@ snapshots:
 
   harfbuzzjs@1.6.4: {}
 
-  hugo-extended@0.171.2:
+  hugo-extended@0.172.2:
     dependencies:
       adm-zip: 0.6.1
       tar: 8.1.8
