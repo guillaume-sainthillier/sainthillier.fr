@@ -13,7 +13,9 @@
   - height: target height (optional, uses original if not set)
   - sizes: sizes attribute for responsive images (default: "100vw")
   - quality: WebP quality, 1-100 (optional, Hugo's default otherwise)
-  - widths: explicit srcset widths, replacing the automatic breakpoints (optional, capped to the original width)
+  - widths: explicit srcset widths, replacing the automatic ones (optional, capped to the original width). By
+      default the srcset holds the display width at 1x, 1.5x and 2x: enough where the image keeps about its
+      display width, so pass widths for an image that spans a wide range (full width on every screen, say)
   - sources: art direction, a slice of dicts rendered as <source> before the default image (optional):
       media (required), width + height (crop ratio, centred), widths (srcset), sizes (default "100vw")
   - media: only download the image where this media query matches, e.g. "(min-width: 640px)" for an image
@@ -23,6 +25,10 @@
   Every size is served as WebP through <source type="image/webp">. Browsers without WebP (Safari < 14 or on
   macOS < 11, old Firefox ESR) skip those sources and get a single image in the original format at the display
   width: not responsive, but never missing, for one extra URL per image instead of a second srcset.
+
+  Processed images are not fingerprinted again: Hugo names them <name>_hu_<hash>, a hash of the source image's
+  content and of the processing options, so the URL already changes with the image and /images/ can be cached as
+  immutable (netlify.toml). A second hash would only add 33 characters that do not compress to every URL.
 */}}
 
 {{ $src := .src }}
@@ -85,32 +91,9 @@
     {{ end }}
   {{ end }}
 {{ else }}
-  {{/* Breakpoints for responsive srcset (including small sizes for logos/avatars) */}}
-  {{ $breakpoints := slice 32 48 64 96 128 256 384 640 750 828 1080 1200 1920 2048 3840 }}
-
-  {{/* Calculate max width for high DPI displays (2x for Retina) */}}
-  {{ $maxDPIWidth := mul $displayWidth 2 }}
-  {{/* But don't exceed the original image dimensions */}}
-  {{ if gt $maxDPIWidth $originalImg.Width }}
-    {{ $maxDPIWidth = $originalImg.Width }}
-  {{ end }}
-
-  {{/* Include breakpoints up to 2x the display width (for high DPI) */}}
-  {{ range $breakpoints }}
-    {{ if le . $maxDPIWidth }}
-      {{ $validSizes = $validSizes | append . }}
-    {{ end }}
-  {{ end }}
-
-  {{/* Always include the full display width if not already in the list (and not exceeding original) */}}
-  {{ if and (not (in $validSizes $displayWidth)) (le $displayWidth $originalImg.Width) }}
-    {{ $validSizes = $validSizes | append $displayWidth }}
-  {{ end }}
-
-  {{/* Include 2x version for Retina displays (capped at original size) */}}
-  {{ $width2x := mul $displayWidth 2 }}
-  {{ if and (le $width2x $originalImg.Width) (not (in $validSizes $width2x)) }}
-    {{ $validSizes = $validSizes | append $width2x }}
+  {{/* The display width for 1x screens, 1.5x and 2x for high-density ones; past the original, the original */}}
+  {{ range slice 1.0 1.5 2.0 }}
+    {{ $validSizes = $validSizes | append (math.Min (int (mul $displayWidth .)) $originalImg.Width | int) }}
   {{ end }}
 {{ end }}
 
@@ -129,12 +112,19 @@
 {{/* Build the WebP srcset from the ORIGINAL image */}}
 {{ $webpSrcset := slice }}
 {{ range $validSizes }}
-  {{ $resizedWebP := $originalImg.Resize (printf "%dx webp%s" . $qualitySpec) | resources.Fingerprint "md5" }}
+  {{ $resizedWebP := $originalImg.Resize (printf "%dx webp%s" . $qualitySpec) }}
   {{ $webpSrcset = $webpSrcset | append (printf "%s %dw" $resizedWebP.RelPermalink .) }}
 {{ end }}
 
 {{/* Fallback for browsers without WebP: the display width, in the original format */}}
-{{ $fallbackImg := $originalImg.Resize (printf "%dx%s" $displayWidth $qualitySpec) | resources.Fingerprint "md5" }}
+{{ $fallbackImg := $originalImg.Resize (printf "%dx%s" $displayWidth $qualitySpec) }}
+
+{{/* Should Hugo ever hand back an image under its own name, it would be cached for a year without a hash */}}
+{{ range (slice $fallbackImg.RelPermalink | append $webpSrcset) }}
+  {{ if not (strings.Contains . "_hu_") }}
+    {{ errorf "responsive-image: %q has no content hash, it cannot be cached as immutable" . }}
+  {{ end }}
+{{ end }}
 
 {{/* Priority images load eagerly at high priority, the others rely on native lazy loading */}}
 <picture>
@@ -147,7 +137,7 @@
     {{ range $source.widths }}
       {{ $height := div (mul . $source.height) $source.width }}
       {{ if and (le . $originalImg.Width) (le $height $originalImg.Height) }}
-        {{ $cropped := $originalImg.Fill (printf "%dx%d Center webp%s" . $height $qualitySpec) | resources.Fingerprint "md5" }}
+        {{ $cropped := $originalImg.Fill (printf "%dx%d Center webp%s" . $height $qualitySpec) }}
         {{ $sourceSrcset = $sourceSrcset | append (printf "%s %dw" $cropped.RelPermalink .) }}
       {{ end }}
     {{ end }}
