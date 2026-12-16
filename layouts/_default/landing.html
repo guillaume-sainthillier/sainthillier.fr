@@ -78,17 +78,17 @@
                     <div class="hidden h-48 w-full overflow-hidden bg-surface-container-low sm:block">
                         {{ partial "responsive-image" (dict "src" "images/symfony-code.jpg" "alt" "Code d’un contrôleur Symfony sur un écran" "class" "size-full object-cover" "width" 520 "sizes" "(min-width: 1024px) 520px, 100vw" "priority" true "media" "(min-width: 640px)") }}
                     </div>
-                    {{/* Phones: three tiles; larger screens: one band split by dividers. On phones each label keeps room for two lines: whether it wraps depends on the width and on the font shown (Arial until Inter loads), so the tiles keep one height and their numbers stay aligned (no layout shift when the font swaps) */}}
+                    {{/* Phones: three tiles; larger screens: one band split by dividers. Whether a label wraps depends on the width and on the font shown (Arial until Inter loads): the numbers sit at the top of their tiles (justify-end, the tiles being reversed columns) so they stay aligned, and on phones each label keeps room for two lines so the tiles keep one height (no layout shift when the font swaps) */}}
                     <dl class="grid grid-cols-3 gap-1.5 px-3 pb-4 text-center sm:gap-0 sm:px-4 sm:border-t sm:border-hairline sm:bg-surface-container-low sm:pt-4">
-                        <div class="flex flex-col-reverse rounded-lg bg-surface-container-low py-3 sm:rounded-none sm:bg-transparent sm:py-0">
+                        <div class="flex flex-col-reverse justify-end rounded-lg bg-surface-container-low py-3 sm:rounded-none sm:bg-transparent sm:py-0">
                             <dt class="text-label-sm uppercase text-outline max-sm:min-h-[2lh] max-sm:tracking-tight max-[359px]:text-[0.6875rem]">Ans d’expérience</dt>
                             <dd class="font-heading text-headline-md font-bold text-primary sm:text-headline-lg">{{ $years }}</dd>
                         </div>
-                        <div class="flex flex-col-reverse rounded-lg bg-surface-container-low py-3 sm:rounded-none sm:border-x sm:border-hairline sm:bg-transparent sm:py-0">
+                        <div class="flex flex-col-reverse justify-end rounded-lg bg-surface-container-low py-3 sm:rounded-none sm:border-x sm:border-hairline sm:bg-transparent sm:py-0">
                             <dt class="text-label-sm uppercase text-outline max-sm:min-h-[2lh] max-sm:tracking-tight max-[359px]:text-[0.6875rem]">Versions Symfony</dt>
                             <dd class="font-heading text-headline-md font-bold text-on-surface sm:text-headline-lg">2 → 8</dd>
                         </div>
-                        <div class="flex flex-col-reverse rounded-lg bg-surface-container-low py-3 sm:rounded-none sm:bg-transparent sm:py-0">
+                        <div class="flex flex-col-reverse justify-end rounded-lg bg-surface-container-low py-3 sm:rounded-none sm:bg-transparent sm:py-0">
                             <dt class="text-label-sm uppercase text-outline max-sm:min-h-[2lh] max-sm:tracking-tight max-[359px]:text-[0.6875rem]">Interlocuteur</dt>
                             <dd class="font-heading text-headline-md font-bold text-primary sm:text-headline-lg">1</dd>
                         </div>
