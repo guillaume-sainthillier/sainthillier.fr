@@ -36,16 +36,16 @@
         "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
         "@tailwindcss/cli": "^4.3.5",
         "@types/node": "^26.6.12",
-        "hugo-extended": "^0.172.0",
+        "hugo-extended": "^0.172.2",
         "husky": "9.1.7",
-        "knip": "^6.55.0",
+        "knip": "^6.57.0",
         "lint-staged": ">=17.6.0",
-        "lucide-static": "^1.91.0",
-        "prettier": "^3.10.2",
+        "lucide-static": "^1.94.0",
+        "prettier": "^3.10.3",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "subset-font": "^2.10.0",
         "tailwindcss": "^4.3.5",
-        "typescript": "^7.0.2"
+        "typescript": "^7.1.2"
     },
     "lint-staged": {
         "*.{js,jsx,ts,tsx,mjs,json}": "biome check --write --no-errors-on-unmatched",
