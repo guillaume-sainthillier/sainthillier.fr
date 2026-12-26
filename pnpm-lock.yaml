@@ -214,7 +214,7 @@ importers:
         version: 17.7.1
       lucide-static:
         specifier: ^1.94.0
-        version: 1.95.0
+        version: 1.96.0
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -1022,8 +1022,8 @@ packages:
     engines: {node: '>=22.22.1'}
     hasBin: true
 
-  lucide-static@1.95.0:
-    resolution: {integrity: sha512-V6qNSrEYPU6ANk/NTuSy1WLvlpJ9SJr5Bm4G1SniJpW4IgGmb3V8EzyIwbgOe7ROBgizwpSIArF/RVx2OmVetw==}
+  lucide-static@1.96.0:
+    resolution: {integrity: sha512-xjj8LLed8VFbH0iG45D7SCUkA/kZbGWP0vCwsufIeZE2TaGMJ4b8yKMY6dguauvTaNpliK1ofjAfiIuHY0USzQ==}
 
   magic-string@1.5.2:
     resolution: {integrity: sha512-2qRBu+k3e4ZLm5+37y3SCuyZTKnb0wu+yl31AHzCOS18Ys4KU4KRhcVb07LEGwiU7biGuHR1Bc6bWlovOUByaA==}
@@ -1745,7 +1745,7 @@ snapshots:
     optionalDependencies:
       yaml: 2.9.1
 
-  lucide-static@1.95.0: {}
+  lucide-static@1.96.0: {}
 
   magic-string@1.5.2:
     dependencies:
